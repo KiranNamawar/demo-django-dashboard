@@ -1,4 +1,4 @@
-{% load static %}
+{% load static time_filter %}
 <!doctype html>
 <html lang="en">
   <head>
@@ -8,6 +8,6 @@
     <link href="{% static 'Reporting/style.css' %}" rel="stylesheet" />
   </head>
   <body>
-  <pre>{{data}}</pre>
+  <pre>{{data.completed.avg_act_tm|seconds_to_hhmm}}</pre>
   </body>
 </html>
