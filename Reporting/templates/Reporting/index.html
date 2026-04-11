@@ -5,9 +5,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SOPEONOW | Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
     <link href="{% static 'Reporting/style.css' %}" rel="stylesheet" />
+    <script src="{% static 'Reporting/script.js' %}" defer></script>
   </head>
   <body>
-  <pre>{{data.completed.avg_act_tm|seconds_to_hhmm}}</pre>
+    <header>
+      <div>
+        <i class="bi bi-list"></i>
+        <img src="{% static 'Reporting/logo.png' %}" alt="SOPEONOW logo" />
+        <h1>Management Live</h1>
+      </div>
+      <div>
+        <span>
+          <i class="bi bi-house-door-fill"></i>
+          Home
+        </span>
+        <span>
+          <i class="bi bi-hospital"></i>
+          Admissions
+          <i class="bi bi-chevron-down"></i>
+        </span>
+        <span>AB</span>
+      </div>
+    </header>
+    <nav>
+      <i class="bi bi-search"></i>
+      <i class="bi bi-funnel-fill"></i>
+      <i class="bi bi-keyboard-fill"></i>
+      <i class="bi bi-truck"></i>
+      <i class="bi bi-tv-fill"></i>
+      <i class="bi bi-house-heart-fill"></i>
+      <i class="bi bi-display-fill"></i>
+      <i class="bi bi-house-heart"></i>
+      <i class="bi bi-lock-fill"></i>
+      <i class="bi bi-globe2"></i>
+      <i class="bi bi-bezier2"></i>
+      <i class="bi bi-bezier"></i>
+      <i class="bi bi-bar-chart-line-fill"></i>
+    </nav>
+    <main>
+      
+    </main>
   </body>
 </html>
