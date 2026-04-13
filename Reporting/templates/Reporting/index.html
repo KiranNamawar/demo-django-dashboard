@@ -10,6 +10,7 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
     />
     <link href="{% static 'Reporting/style.css' %}" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
     <script src="{% static 'Reporting/script.js' %}" defer></script>
   </head>
   <body>
@@ -48,7 +49,230 @@
       <i class="bi bi-bar-chart-line-fill"></i>
     </nav>
     <main>
-      
+      <section>
+        <div>
+          <h2>Key Metrics</h2>
+          <div>
+            <div>
+              <p>Queue to Registration</p>
+              <h3>Registration Time</h3>
+            </div>
+            <div>
+              <i class="bi bi-clock"></i>
+              <span
+                >{{data.key_metrics.registration_time|seconds_to_hhmm}}</span
+              >
+            </div>
+          </div>
+          <div>
+            <div>
+              <p>Registration to Triage</p>
+              <h3>Time to Triage</h3>
+            </div>
+            <div>
+              <i class="bi bi-clock"></i>
+              <span>{{data.key_metrics.time_to_triage|seconds_to_hhmm}}</span>
+            </div>
+          </div>
+          <div>
+            <div>
+              <p>Triage to Consult</p>
+              <h3>Time to Consult</h3>
+            </div>
+            <div>
+              <i class="bi bi-clock"></i>
+              <span>{{data.key_metrics.time_to_consult|seconds_to_hhmm}}</span>
+            </div>
+          </div>
+          <div>
+            <div>
+              <p>Triage End to Discharge</p>
+              <h3>In Zone Time</h3>
+            </div>
+            <div>
+              <i class="bi bi-clock"></i>
+              <span>{{data.key_metrics.in_zone_time|seconds_to_hhmm}}</span>
+            </div>
+          </div>
+          <div>
+            <div>
+              <p>Consultation to Discharge</p>
+              <h3>Treatment Time</h3>
+            </div>
+            <div>
+              <i class="bi bi-clock"></i>
+              <span>{{data.key_metrics.treatment_time|seconds_to_hhmm}}</span>
+            </div>
+          </div>
+          <div>
+            <div>
+              <p>Lab Order Request to Processing</p>
+              <h3>Lab Processing Time</h3>
+            </div>
+            <div>
+              <i class="bi bi-clock"></i>
+              <span>--:--</span>
+            </div>
+          </div>
+          <div>
+            <div>
+              <p>Radiology Order Request to Processing</p>
+              <h3>Radiology Processing Time</h3>
+            </div>
+            <div>
+              <i class="bi bi-clock"></i>
+              <span>--:--</span>
+            </div>
+          </div>
+          <div>
+            <div>
+              <p>UCC Discharge to IP Bed Allotment</p>
+              <h3>IP Transfers</h3>
+            </div>
+            <div>
+              <i class="bi bi-person-fill"></i>
+              <span>{{data.key_metrics.ip_transfers.count}}</span>
+            </div>
+            <div>
+              <i class="bi bi-clock"></i>
+              <span>
+                {{data.key_metrics.ip_transfers.time|seconds_to_hhmm}}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div>
+            <h3>Total Visits</h3>
+            <span>{{data.key_metrics.total_visits}}</span>
+          </div>
+          <div>
+            <h3>Visit Time</h3>
+            <p>Registration to Discharge</p>
+            <span>{{data.key_metrics.visit_time|seconds_to_hhmm}}</span>
+          </div>
+        </div>
+        <div>
+          <div>
+            <div>
+              <i class="bi bi-umbrella-fill"></i>
+              <h3>Insurance</h3>
+            </div>
+            <div>
+              <span>{{data.key_metrics.insurance.count}}</span>
+              <div>
+                <i class="bi bi-clock"></i>
+                <span>{{data.key_metrics.insurance.time|seconds_to_hhmm}}</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div>
+              <i class="bi bi-wallet-fill"></i>
+              <h3>Self Pay</h3>
+            </div>
+            <div>
+              <span>{{data.key_metrics.self_pay.count}}</span>
+              <div>
+                <i class="bi bi-clock"></i>
+                <span>{{data.key_metrics.self_pay.time|seconds_to_hhmm}}</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div>
+              <i class="bi bi-airplane-fill"></i>
+              <h3>International</h3>
+            </div>
+            <div>
+              <span>{{data.key_metrics.international.count}}</span>
+              <div>
+                <i class="bi bi-clock"></i>
+                <span>
+                  {{data.key_metrics.international.time|seconds_to_hhmm}}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div>
+              <i class="bi bi-bicycle"></i>
+              <h3>Local</h3>
+            </div>
+            <div>
+              <span>{{data.key_metrics.local.count}}</span>
+              <div>
+                <i class="bi bi-clock"></i>
+                <span>{{data.key_metrics.local.time|seconds_to_hhmm}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>Zone Statistics</th>
+              <th>Green Zone</th>
+              <th>Yellow Zone</th>
+              <th>Red Zone</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>
+                <i class="bi bi-people-fill"></i>
+                <span>Total Visits</span>
+              </th>
+              <td>{{data.zonestats.green.total_visits_count}}</td>
+              <td>{{data.zonestats.yellow.total_visits_count}}</td>
+              <td>{{data.zonestats.red.total_visits_count}}</td>
+            </tr>
+            <tr>
+              <th>
+                <i class="bi bi-diagram-3-fill"></i>
+                <span>Active</span>
+              </th>
+              <td>{{data.zonestats.green.active_count}}</td>
+              <td>{{data.zonestats.yellow.active_count}}</td>
+              <td>{{data.zonestats.red.active_count}}</td>
+            </tr>
+            <tr>
+              <th>
+                <i class="bi bi-suitcase-fill"></i>
+                <span>Discharged</span>
+              </th>
+              <td>{{data.zonestats.green.discharge_count}}</td>
+              <td>{{data.zonestats.yellow.discharge_count}}</td>
+              <td>{{data.zonestats.red.discharge_count}}</td>
+            </tr>
+            <tr>
+              <th>
+                <i class="bi bi-clock-history"></i>
+                <span>Average Triage Time</span>
+              </th>
+              <td>{{data.zonestats.green.avg_triage_tm}}</td>
+              <td>{{data.zonestats.yellow.avg_triage_tm}}</td>
+              <td>{{data.zonestats.red.avg_triage_tm}}</td>
+            </tr>
+            <tr>
+              <th>
+                <i class="bi bi-stopwatch-fill"></i>
+                <span>Average Visit Time</span>
+              </th>
+              <td>{{data.zonestats.green.avg_visit_tm}}</td>
+              <td>{{data.zonestats.yellow.avg_visit_tm}}</td>
+              <td>{{data.zonestats.red.avg_visit_tm}}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </section>
+      <section></section>
     </main>
   </body>
 </html>

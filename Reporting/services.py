@@ -11,3 +11,7 @@ def load_management_data():
 
     with open(file_path, "r", encoding="utf-8") as file:
         return json.load(file)
+
+
+def safe_avg(total: int, count: int):
+    return total // count if count != 0 else total
